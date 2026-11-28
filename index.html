@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xinhui Luo is a doctoral student at Hefei University of Technology researching satellite formations for space-based computing.">
+  <title>Xinhui Luo (罗新辉)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #18222e;
+      --muted: #526173;
+      --link: #14558e;
+      --rule: #dce4ec;
+      --tint: #f2f7fb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+
+    main {
+      width: min(50rem, calc(100% - 3rem));
+      margin-inline: auto;
+      padding-block: clamp(2.25rem, 6vw, 5rem) 4rem;
+    }
+
+    h1, h2, h3 { line-height: 1.2; }
+
+    h1 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(2.4rem, 6vw, 3.7rem);
+      letter-spacing: -0.045em;
+    }
+
+    .name-zh {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 0.46em;
+      font-weight: 500;
+      letter-spacing: normal;
+      white-space: nowrap;
+    }
+
+    .affiliation { margin: 0 0 1.25rem; color: var(--muted); }
+    .bio { max-width: 68ch; margin: 0; }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin: 1.2rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    main > section { margin-top: 2.6rem; }
+
+    h2 {
+      margin: 0 0 1.15rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 1.4rem;
+    }
+
+    h3 { margin: 0; font-size: 1.05rem; }
+
+    .current-research {
+      padding: 1.25rem 1.4rem;
+      border-left: 3px solid var(--link);
+      background: var(--tint);
+    }
+
+    .current-research h2 { margin: 0 0 0.5rem; padding: 0; border: 0; }
+    .current-research p { margin: 0; }
+
+    .projects article + article {
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .projects p { margin: 0.28rem 0 0; }
+    .meta, .education time { color: var(--muted); font-size: 0.9rem; }
+
+    .education, .details {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .education { list-style: none; padding-left: 0; }
+    .education li + li, .details li + li { margin-top: 0.55rem; }
+
+    .education li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.15rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 34rem) {
+      main { width: calc(100% - 2rem); }
+      .current-research { padding-inline: 1rem; }
+      .education li { display: block; }
+      .education .date { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Xinhui Luo <span class="name-zh" lang="zh-CN">罗新辉</span></h1>
+      <p class="affiliation">
+        Doctoral student in Electronic Information<br>
+        <a href="https://som.hfut.edu.cn/">School of Management and Intelligent Sciences</a>,
+        Hefei University of Technology
+      </p>
+      <p class="bio">
+        I am advised by <a href="https://faculty.hfut.edu.cn/xuyun12/en/index.htm">Prof. Yun Xu</a>.
+        I received my MSc in Aeronautical Engineering from the Hong Kong University of Science and Technology (HKUST)
+        and my BEng in Robotics Engineering from Hefei University of Technology.
+      </p>
+      <ul class="contact" aria-label="Contact and profiles">
+        <li><a href="mailto:lxh6740@163.com">Email</a></li>
+        <li><a href="https://github.com/Xinhui-Luo">GitHub</a></li>
+      </ul>
+    </header>
+
+    <section class="current-research" aria-labelledby="research">
+      <h2 id="research">Current Research</h2>
+      <p>
+        My research focuses on <strong>satellite formations for space-based computing</strong>.
+        My work spans spacecraft system design, flight control, and satellite formation control.
+      </p>
+    </section>
+
+    <section class="projects" aria-labelledby="projects">
+      <h2 id="projects">Selected Research &amp; Engineering Projects</h2>
+
+      <article>
+        <h3>Tilt-Rotor UAV Design and Wind Tunnel Testing</h3>
+        <p class="meta">
+          HKUST · Project supervisor
+          <a href="https://researchportal.hkust.edu.hk/en/persons/larry-li/">Prof. Larry Li</a>
+        </p>
+        <p>I designed and modeled the complete tilt-rotor UAV and conducted the wind tunnel tests.</p>
+      </article>
+
+      <article>
+        <h3>Flight Control and Control Allocation for Lingyue-II</h3>
+        <p class="meta">Hefei University of Technology · Apr–Sep 2025</p>
+        <p>
+          Worked on flight control and multi-actuator control allocation for the Lingyue-II compound-wing UAV,
+          including evaluation in MATLAB/Simulink.
+        </p>
+      </article>
+
+      <article>
+        <h3>UAV Trajectory Planning with Deep Reinforcement Learning</h3>
+        <p class="meta">Undergraduate thesis · Hefei University of Technology · Oct 2024–May 2025</p>
+        <p>Investigated deep reinforcement learning for obstacle-aware UAV trajectory planning and implemented planning algorithms in PyTorch.</p>
+      </article>
+
+      <article>
+        <h3>Computer Vision for Port Safety</h3>
+        <p class="meta">Deputy team leader · Sep 2022–Aug 2023</p>
+        <p>Worked on a computer vision system for personnel detection in container port environments.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul class="education">
+        <li>
+          <div><strong>Hefei University of Technology</strong><br>Doctoral studies in Electronic Information</div>
+          <span class="date"><time datetime="2026">2026</time>–Present</span>
+        </li>
+        <li>
+          <div><strong>The Hong Kong University of Science and Technology</strong><br>MSc in Aeronautical Engineering</div>
+          <span class="date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></span>
+        </li>
+        <li>
+          <div><strong>Hefei University of Technology</strong><br>BEng in Robotics Engineering</div>
+          <span class="date"><time datetime="2021">2021</time>–<time datetime="2025">2025</time></span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="awards">
+      <h2 id="awards">Selected Honors &amp; Awards</h2>
+      <ul class="details">
+        <li>Provincial Bronze Award, China International College Students' Innovation Competition, Entrepreneurship Track (2024)</li>
+        <li>Provincial Silver Award, China International College Students' Innovation Competition, Innovation Track (2024)</li>
+        <li>Provincial First Prize, National Excellent Social Practice Project, Anhui (2023)</li>
+        <li>Provincial First Prize, Anhui Challenge Cup for Extracurricular Academic Science and Technology Works (2022)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="activities">
+      <h2 id="activities">Leadership &amp; Activities</h2>
+      <ul class="details">
+        <li>Deputy Director of Public Relations, HKUST Graduate Students and Alumni Association (2025–2026)</li>
+        <li>Director of the Media Department, University Network Culture Studio, HFUT (2022–2024)</li>
+        <li>Team Leader, China Manned Space Technology Social Practice Research Project (2022)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills &amp; Interests</h2>
+      <ul class="details">
+        <li>Python, C/C++, MATLAB/Simulink, and PyTorch</li>
+        <li>FPV drone racing, photography, and AI-assisted coding</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
