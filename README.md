@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://xinhui-luo.github.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-      <img alt="Xinhui Luo (罗新辉) — Satellite Formations for Space-Based Computing" src="./assets/banner-light.svg" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://xinhui-luo.github.io/assets/banner-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://xinhui-luo.github.io/assets/banner-light.png" />
+      <img alt="Xinhui Luo (罗新辉) — Satellite Formations for Space-Based Computing" src="https://xinhui-luo.github.io/assets/banner-light.png" width="100%" />
     </picture>
   </a>
 </p>
