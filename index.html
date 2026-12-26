@@ -3,230 +3,2179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Xinhui Luo is a doctoral student at Hefei University of Technology researching satellite formations for space-based computing.">
+  <meta name="description" content="Xinhui Luo (罗新辉) is a doctoral student at Hefei University of Technology researching satellite formations for space-based computing, spacecraft system design, and flight control.">
+  <meta name="author" content="Xinhui Luo">
+  <meta name="theme-color" content="#faf9f6">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Xinhui Luo (罗新辉) — Doctoral Researcher">
+  <meta property="og:description" content="Doctoral student at Hefei University of Technology researching satellite formations for space-based computing.">
+  <meta property="og:url" content="https://xinhui-luo.github.io/">
+
   <title>Xinhui Luo (罗新辉)</title>
+
+  <!-- Minimal geometric orbital favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23144b7a'/%3E%3Cellipse cx='32' cy='32' rx='21' ry='11' transform='rotate(-26 32 32)' fill='none' stroke='%23faf9f6' stroke-width='2.2' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23faf9f6'/%3E%3Ccircle cx='50' cy='23' r='3.2' fill='%23faf9f6'/%3E%3Ccircle cx='18' cy='40' r='2.8' fill='%23e4b668'/%3E%3C/svg%3E">
+
+  <!-- Editorial Aerospace Typography: Newsreader + IBM Plex Sans + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
   <style>
+    /* =========================================================================
+       Design Tokens — Editorial Aerospace (Archival Monograph Light)
+       ========================================================================= */
     :root {
       color-scheme: light;
-      --text: #18222e;
-      --muted: #526173;
-      --link: #14558e;
-      --rule: #dce4ec;
-      --tint: #f2f7fb;
+      --font-serif: "Newsreader", "Iowan Old Style", "Georgia", "Songti SC", "Noto Serif SC", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+      --bg: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f4f8;
+      --bg-header: rgba(250, 249, 246, 0.86);
+
+      --ink: #111824;
+      --ink-secondary: #3c4a5c;
+      --ink-muted: #64748b;
+
+      --accent: #144b7a;
+      --accent-hover: #0c3457;
+      --accent-soft: rgba(20, 75, 122, 0.075);
+      --accent-border: rgba(20, 75, 122, 0.24);
+
+      --gold: #946326;
+      --gold-soft: rgba(148, 99, 38, 0.09);
+      --gold-border: rgba(148, 99, 38, 0.25);
+
+      --rule: #e3e7ee;
+      --rule-strong: #cbd3df;
+
+      --diagram-bg: #f6f8fb;
+      --diagram-grid: rgba(20, 75, 122, 0.055);
+      --diagram-axis: rgba(20, 75, 122, 0.22);
+
+      --shadow-card: 0 1px 2px rgba(17, 24, 36, 0.04), 0 8px 24px -16px rgba(17, 24, 36, 0.12);
+      --shadow-hover: 0 2px 6px rgba(17, 24, 36, 0.06), 0 14px 32px -18px rgba(20, 75, 122, 0.22);
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --container: 66rem;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* =========================================================================
+       Base & Reset
+       ========================================================================= */
     *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.25rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
     body {
       margin: 0;
-      background: #fff;
-      color: var(--text);
-      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.985rem;
+      line-height: 1.68;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--ink);
     }
 
     a {
-      color: var(--link);
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
+      text-underline-offset: 0.2em;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
-    a:hover { color: var(--text); }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: currentColor;
+    }
 
-    main {
-      width: min(50rem, calc(100% - 3rem));
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 200;
+      padding: 0.5rem 0.9rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 3rem));
       margin-inline: auto;
-      padding-block: clamp(2.25rem, 6vw, 5rem) 4rem;
     }
 
-    h1, h2, h3 { line-height: 1.2; }
-
-    h1 {
-      margin: 0 0 0.7rem;
-      font-size: clamp(2.4rem, 6vw, 3.7rem);
-      letter-spacing: -0.045em;
+    /* =========================================================================
+       Sticky Editorial Top Bar
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
-    .name-zh {
-      display: inline-block;
-      color: var(--muted);
-      font-size: 0.46em;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.65rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: normal;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
 
-    .affiliation { margin: 0 0 1.25rem; color: var(--muted); }
-    .bio { max-width: 68ch; margin: 0; }
+    .brand:hover {
+      color: var(--accent);
+    }
 
-    .contact {
+    .brand-mark {
+      width: 1.35rem;
+      height: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      margin: 1.2rem 0 0;
+      align-items: center;
+      gap: 0.15rem;
+      margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    main > section { margin-top: 2.6rem; }
+    .nav-links a {
+      display: inline-block;
+      padding: 0.35rem 0.65rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+    }
 
-    h2 {
-      margin: 0 0 1.15rem;
-      padding-bottom: 0.55rem;
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--ink);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================================
+       Hero — Asymmetric Editorial Masthead + Orbital Formation Schematic
+       ========================================================================= */
+    .hero {
+      padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 3.85rem);
       border-bottom: 1px solid var(--rule);
-      font-size: 1.4rem;
     }
 
-    h3 { margin: 0; font-size: 1.05rem; }
-
-    .current-research {
-      padding: 1.25rem 1.4rem;
-      border-left: 3px solid var(--link);
-      background: var(--tint);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+      gap: clamp(2rem, 4.5vw, 3.75rem);
+      align-items: center;
     }
 
-    .current-research h2 { margin: 0 0 0.5rem; padding: 0; border: 0; }
-    .current-research p { margin: 0; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
 
-    .projects article + article {
-      margin-top: 1.2rem;
-      padding-top: 1.2rem;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.65rem, 5.2vw, 3.95rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .name-zh {
+      display: inline-block;
+      margin-left: 0.24em;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", var(--font-serif);
+      font-size: 0.43em;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      opacity: 0.84;
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+
+    .affiliation {
+      margin: 0 0 1.25rem;
+      font-size: 1.03rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .affiliation strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bio {
+      max-width: 58ch;
+      margin: 0 0 1.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.52rem 0.92rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .action-btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .action-btn--primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .action-btn svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-left: 0.2rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    /* Orbital Formation Schematic Plate */
+    .schematic-card {
+      margin: 0;
+      background: var(--diagram-bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .schematic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      padding: 0.58rem 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .schematic-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 46% 42%, rgba(255, 255, 255, 0.92), var(--diagram-bg) 72%);
+    }
+
+    .schematic-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 380 / 300;
+      height: auto;
+    }
+
+    .schematic-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.75rem;
+      padding: 0.62rem 0.9rem;
+      border-top: 1px solid var(--rule);
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .schematic-phase {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       Editorial Two-Column Section Rhythm
+       ========================================================================= */
+    .section {
+      padding-block: clamp(2.65rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(11.5rem, 15rem) minmax(0, 1fr);
+      gap: 1.5rem clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .section-rail {
+      position: sticky;
+      top: 5.2rem;
+    }
+
+    .section-index {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-rail h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 1.82rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-note {
+      margin: 0.65rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       01 — Current Research
+       ========================================================================= */
+    .research-lead {
+      padding: 1.55rem 1.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .research-lead p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 1.8vw, 1.32rem);
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .research-lead strong {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.05rem;
+    }
+
+    .pillar {
+      padding: 1.05rem 1.15rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+    }
+
+    .pillar-num {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .pillar h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================================
+       02 — Selected Research & Engineering Projects
+       ========================================================================= */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card {
+      padding: 1.35rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .meta-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-meta {
+      margin: 0 0 0.65rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .project-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       03 — Open-Source Software (Public GitHub Suite)
+       ========================================================================= */
+    .oss-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .oss-featured {
+      position: relative;
+      display: block;
+      padding: 1.5rem 1.65rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease);
+    }
+
+    .oss-featured::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent 85%);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .oss-featured:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      color: inherit;
+    }
+
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .oss-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease);
+    }
+
+    .oss-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      color: inherit;
+    }
+
+    .oss-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .oss-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .oss-name {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+
+    .oss-featured .oss-name {
+      font-size: 1.06rem;
+    }
+
+    .oss-featured:hover .oss-name,
+    .oss-card:hover .oss-name {
+      color: var(--accent);
+    }
+
+    .oss-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .oss-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .star-badge svg {
+      width: 0.76rem;
+      height: 0.76rem;
+      fill: currentColor;
+    }
+
+    .arrow-ext {
+      width: 0.92rem;
+      height: 0.92rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s var(--ease), color 0.2s ease;
+    }
+
+    .oss-featured:hover .arrow-ext,
+    .oss-card:hover .arrow-ext {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .oss-subtitle {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .oss-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      flex-grow: 1;
+    }
+
+    .oss-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 0.06em 0.32em;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .oss-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--rule);
     }
 
-    .projects p { margin: 0.28rem 0 0; }
-    .meta, .education time { color: var(--muted); font-size: 0.9rem; }
-
-    .education, .details {
-      margin: 0;
-      padding-left: 1.2rem;
+    .lang-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-right: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
     }
 
-    .education { list-style: none; padding-left: 0; }
-    .education li + li, .details li + li { margin-top: 0.55rem; }
+    .lang-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3572a5;
+    }
 
-    .education li {
+    /* =========================================================================
+       04 — Education Timeline
+       ========================================================================= */
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.42rem;
+      top: 0.65rem;
+      bottom: 0.65rem;
+      width: 1px;
+      background: var(--rule-strong);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      padding-bottom: 1.55rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0.14rem;
+      top: 0.48rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--rule-strong);
+    }
+
+    .timeline-item--current::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .timeline-row {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      gap: 0.15rem 1.5rem;
+      justify-content: space-between;
+      gap: 0.35rem 1.25rem;
       flex-wrap: wrap;
     }
 
-    @media (max-width: 34rem) {
-      main { width: calc(100% - 2rem); }
-      .current-research { padding-inline: 1rem; }
-      .education li { display: block; }
-      .education .date { display: block; }
+    .timeline-school {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .timeline-degree {
+      margin: 0.22rem 0 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================================
+       05 & 06 — Editorial Index Tables (Honors & Leadership)
+       ========================================================================= */
+    .index-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+      gap: 0.35rem 1.5rem;
+      align-items: baseline;
+      padding-block: 0.92rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .index-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .index-title {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .index-sub {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .award-tier {
+      display: inline-block;
+      margin-right: 0.5rem;
+      padding: 0.1rem 0.48rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      vertical-align: 0.06em;
+    }
+
+    /* =========================================================================
+       07 — Skills & Interests
+       ========================================================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      padding: 1.25rem 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chip {
+      padding: 0.34rem 0.74rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .chip--mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================================
+       Footer
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 2rem 2.75rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    /* =========================================================================
+       Responsive Breakpoints
+       ========================================================================= */
+    @media (max-width: 56rem) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .schematic-card {
+        max-width: 30rem;
+      }
+
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .section-rail {
+        position: static;
+      }
+
+      .pillars {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 42rem) {
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .nav-links .nav-optional {
+        display: none;
+      }
+
+      .brand {
+        font-size: 0.75rem;
+        gap: 0.42rem;
+      }
+
+      .nav-links {
+        gap: 0.05rem;
+      }
+
+      .nav-links a {
+        padding: 0.28rem 0.38rem;
+        font-size: 0.76rem;
+      }
+
+      .oss-grid,
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .index-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+      }
+
+      .research-lead,
+      .project-card,
+      .oss-featured,
+      .oss-card {
+        padding: 1.15rem 1.2rem;
+      }
+
+      .schematic-caption {
+        font-size: 0.63rem;
+      }
+    }
+
+    /* =========================================================================
+       Clean Academic Print Layout
+       ========================================================================= */
+    @media print {
+      @page { margin: 1.4cm; }
+      body {
+        background: #ffffff !important;
+        color: #111824 !important;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+      .topbar, .schematic-card, .copy-feedback, .site-footer {
+        display: none !important;
+      }
+      .container { width: 100%; }
+      .hero, .section { padding-block: 0.85rem; }
+      .hero-grid, .section-grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+      .section-rail { position: static; }
+      .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .oss-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card, .oss-featured, .oss-card, .research-lead, .skill-group {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      a { color: #111824 !important; text-decoration: none !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Xinhui Luo <span class="name-zh" lang="zh-CN">罗新辉</span></h1>
-      <p class="affiliation">
-        Doctoral student in Electronic Information<br>
-        <a href="https://som.hfut.edu.cn/">School of Management and Intelligent Sciences</a>,
-        Hefei University of Technology
-      </p>
-      <p class="bio">
-        I am advised by <a href="https://faculty.hfut.edu.cn/xuyun12/en/index.htm">Prof. Yun Xu</a>.
-        I received my MSc in Aeronautical Engineering from the Hong Kong University of Science and Technology (HKUST)
-        and my BEng in Robotics Engineering from Hefei University of Technology.
-      </p>
-      <ul class="contact" aria-label="Contact and profiles">
-        <li><a href="mailto:lxh6740@163.com">Email</a></li>
-        <li><a href="https://github.com/Xinhui-Luo">GitHub</a></li>
-      </ul>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <section class="current-research" aria-labelledby="research">
-      <h2 id="research">Current Research</h2>
-      <p>
-        My research focuses on <strong>satellite formations for space-based computing</strong>.
-        My work spans spacecraft system design, flight control, and satellite formation control.
-      </p>
+  <!-- Sticky Editorial Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Xinhui Luo homepage">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <ellipse cx="14" cy="14" rx="11.5" ry="6" transform="rotate(-28 14 14)" stroke="currentColor" stroke-width="1.35" opacity="0.65"/>
+          <circle cx="14" cy="14" r="2.1" fill="currentColor"/>
+          <circle cx="23.5" cy="9.2" r="2" fill="var(--accent)"/>
+        </svg>
+        <span>Xinhui Luo</span>
+      </a>
+
+      <nav aria-label="Primary sections">
+        <ul class="nav-links">
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#open-source">Open Source</a></li>
+          <li class="nav-optional"><a href="#education">Education</a></li>
+          <li class="nav-optional"><a href="#honors">Honors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Doctoral Researcher · Hefei, China</span>
+          </p>
+
+          <h1>Xinhui Luo <span class="name-zh" lang="zh-CN">罗新辉</span></h1>
+
+          <p class="affiliation">
+            <strong>Doctoral Student in Electronic Information</strong><br>
+            <a href="https://som.hfut.edu.cn/" target="_blank" rel="noopener noreferrer">School of Management and Intelligent Sciences</a><br>
+            Hefei University of Technology
+          </p>
+
+          <p class="bio">
+            I am advised by <a href="https://faculty.hfut.edu.cn/xuyun12/en/index.htm" target="_blank" rel="noopener noreferrer">Prof. Yun Xu</a>.
+            I received my MSc in Aeronautical Engineering from The Hong Kong University of Science and Technology (HKUST)
+            and my BEng in Robotics Engineering from Hefei University of Technology.
+          </p>
+
+          <div class="hero-actions" aria-label="Contact and profiles">
+            <a class="action-btn action-btn--primary" href="mailto:lxh6740@163.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <a class="action-btn" href="https://github.com/Xinhui-Luo" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <button type="button" class="action-btn" id="copy-email" data-email="lxh6740@163.com" title="Copy email address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>lxh6740@163.com</span>
+            </button>
+            <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Copied</span>
+          </div>
+        </div>
+
+        <!-- 3D Dot-Matrix Earth & 3-Satellite Formation Orbital Canvas -->
+        <figure class="schematic-card" aria-label="Animated 3D dot-matrix Earth with a three-satellite formation orbiting in low Earth orbit">
+          <div class="schematic-head">
+            <span>ORBIT // LEO FORMATION</span>
+            <span>3-SAT CLUSTER</span>
+          </div>
+          <div class="schematic-stage">
+            <canvas class="schematic-canvas" id="orbit-canvas" width="380" height="300" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="schematic-caption">
+            <span>FIG. 01 — 3-SAT FORMATION ORBITING EARTH</span>
+            <span class="schematic-phase" id="orbit-phase">ν = 000.0°</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="projects" aria-labelledby="projects">
-      <h2 id="projects">Selected Research &amp; Engineering Projects</h2>
+    <!-- 01 — Current Research -->
+    <section class="section" id="research" aria-labelledby="heading-research">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">01 / RESEARCH</span>
+          <h2 id="heading-research">Current Research</h2>
+          <p class="section-note">Doctoral focus in orbital platforms, dynamics, and autonomous multi-spacecraft coordination.</p>
+        </div>
 
-      <article>
-        <h3>Tilt-Rotor UAV Design and Wind Tunnel Testing</h3>
-        <p class="meta">
-          HKUST · Project supervisor
-          <a href="https://researchportal.hkust.edu.hk/en/persons/larry-li/">Prof. Larry Li</a>
-        </p>
-        <p>I designed and modeled the complete tilt-rotor UAV and conducted the wind tunnel tests.</p>
-      </article>
+        <div>
+          <div class="research-lead">
+            <p>
+              My research focuses on <strong>satellite formations for space-based computing</strong>.
+              My work spans spacecraft system design, flight control, and satellite formation control.
+            </p>
+          </div>
 
-      <article>
-        <h3>Flight Control and Control Allocation for Lingyue-II</h3>
-        <p class="meta">Hefei University of Technology · Apr–Sep 2025</p>
-        <p>
-          Worked on flight control and multi-actuator control allocation for the Lingyue-II compound-wing UAV,
-          including evaluation in MATLAB/Simulink.
-        </p>
-      </article>
-
-      <article>
-        <h3>UAV Trajectory Planning with Deep Reinforcement Learning</h3>
-        <p class="meta">Undergraduate thesis · Hefei University of Technology · Oct 2024–May 2025</p>
-        <p>Investigated deep reinforcement learning for obstacle-aware UAV trajectory planning and implemented planning algorithms in PyTorch.</p>
-      </article>
-
-      <article>
-        <h3>Computer Vision for Port Safety</h3>
-        <p class="meta">Deputy team leader · Sep 2022–Aug 2023</p>
-        <p>Worked on a computer vision system for personnel detection in container port environments.</p>
-      </article>
+          <div class="pillars" aria-label="Research themes">
+            <div class="pillar">
+              <span class="pillar-num">AREA 01</span>
+              <h3>Spacecraft System Design</h3>
+              <p>System-level architecture and multidisciplinary engineering for space-based computing platforms.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">AREA 02</span>
+              <h3>Flight Control</h3>
+              <p>Guidance, attitude control, and multi-actuator control allocation for aerial and orbital vehicles.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">AREA 03</span>
+              <h3>Formation Control</h3>
+              <p>Relative orbital dynamics, geometry maintenance, and coordinated multi-satellite control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <ul class="education">
-        <li>
-          <div><strong>Hefei University of Technology</strong><br>Doctoral studies in Electronic Information</div>
-          <span class="date"><time datetime="2026">2026</time>–Present</span>
-        </li>
-        <li>
-          <div><strong>The Hong Kong University of Science and Technology</strong><br>MSc in Aeronautical Engineering</div>
-          <span class="date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></span>
-        </li>
-        <li>
-          <div><strong>Hefei University of Technology</strong><br>BEng in Robotics Engineering</div>
-          <span class="date"><time datetime="2021">2021</time>–<time datetime="2025">2025</time></span>
-        </li>
-      </ul>
+    <!-- 02 — Selected Research & Engineering Projects -->
+    <section class="section" id="projects" aria-labelledby="heading-projects">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">02 / PROJECTS</span>
+          <h2 id="heading-projects">Selected Research &amp; Engineering Projects</h2>
+          <p class="section-note">Aeronautical vehicle design, control allocation, trajectory planning, and applied computer vision.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Tilt-Rotor UAV Design and Wind Tunnel Testing</h3>
+              <span class="meta-date">HKUST · MSc Project</span>
+            </div>
+            <p class="project-meta">
+              Supervised by <a href="https://researchportal.hkust.edu.hk/en/persons/larry-li/" target="_blank" rel="noopener noreferrer">Prof. Larry Li</a>
+            </p>
+            <p class="project-desc">
+              Designed and modeled the complete tilt-rotor UAV and conducted the wind tunnel tests.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Tilt-Rotor UAV</span>
+              <span class="tag">Vehicle Modeling</span>
+              <span class="tag">Wind Tunnel Testing</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Flight Control and Control Allocation for Lingyue-II</h3>
+              <span class="meta-date">Apr – Sep 2025</span>
+            </div>
+            <p class="project-meta">Hefei University of Technology</p>
+            <p class="project-desc">
+              Worked on flight control and multi-actuator control allocation for the Lingyue-II compound-wing UAV,
+              including evaluation in MATLAB/Simulink.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Compound-Wing UAV</span>
+              <span class="tag">Control Allocation</span>
+              <span class="tag">MATLAB / Simulink</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>UAV Trajectory Planning with Deep Reinforcement Learning</h3>
+              <span class="meta-date">Oct 2024 – May 2025</span>
+            </div>
+            <p class="project-meta">Undergraduate Thesis · Hefei University of Technology</p>
+            <p class="project-desc">
+              Investigated deep reinforcement learning for obstacle-aware UAV trajectory planning and implemented
+              planning algorithms in PyTorch.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Deep Reinforcement Learning</span>
+              <span class="tag">Trajectory Planning</span>
+              <span class="tag">PyTorch</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Computer Vision for Port Safety</h3>
+              <span class="meta-date">Sep 2022 – Aug 2023</span>
+            </div>
+            <p class="project-meta">Deputy Team Leader</p>
+            <p class="project-desc">
+              Worked on a computer vision system for personnel detection in container port environments.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Personnel Detection</span>
+              <span class="tag">Industrial Safety</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="awards">
-      <h2 id="awards">Selected Honors &amp; Awards</h2>
-      <ul class="details">
-        <li>Provincial Bronze Award, China International College Students' Innovation Competition, Entrepreneurship Track (2024)</li>
-        <li>Provincial Silver Award, China International College Students' Innovation Competition, Innovation Track (2024)</li>
-        <li>Provincial First Prize, National Excellent Social Practice Project, Anhui (2023)</li>
-        <li>Provincial First Prize, Anhui Challenge Cup for Extracurricular Academic Science and Technology Works (2022)</li>
-      </ul>
+    <!-- 03 — Open-Source Software -->
+    <section class="section" id="open-source" aria-labelledby="heading-oss">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">03 / OPEN SOURCE</span>
+          <h2 id="heading-oss">Open-Source Software</h2>
+          <p class="section-note">Public AI Agent Skills and zero-dependency Python tools for academic literature reading and manuscript preparation.</p>
+        </div>
+
+        <div class="oss-stack">
+          <!-- Flagship Featured Repo -->
+          <a class="oss-featured" href="https://github.com/Xinhui-Luo/research-lets-go" target="_blank" rel="noopener noreferrer">
+            <div class="oss-header">
+              <div class="oss-title-group">
+                <span class="oss-name">research-lets-go</span>
+                <span class="oss-kicker">Featured</span>
+              </div>
+              <div class="oss-right">
+                <span class="star-badge" data-repo-stars="research-lets-go" aria-label="GitHub stars">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+                  <span class="star-count">61</span>
+                </span>
+                <svg class="arrow-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9"/>
+                </svg>
+              </div>
+            </div>
+            <p class="oss-subtitle">AI Paper Reading × Obsidian Local Vault Co-Management</p>
+            <p class="oss-desc">
+              A cross-platform Agent Skill and local-first research methodology combining verified multi-source literature search,
+              attribution-audited paper briefs, cross-disciplinary concept glossaries, advisor Q&amp;A, and zero-plugin Obsidian vault governance.
+            </p>
+            <div class="oss-foot">
+              <span class="lang-dot">Python</span>
+              <span class="tag">Agent Skill</span>
+              <span class="tag">Obsidian Vault</span>
+              <span class="tag">Literature Review</span>
+              <span class="tag">MIT License</span>
+            </div>
+          </a>
+
+          <!-- Publishing & Formatting Skill Matrix (2x2) -->
+          <div class="oss-grid">
+            <a class="oss-card" href="https://github.com/Xinhui-Luo/eq2word" target="_blank" rel="noopener noreferrer">
+              <div class="oss-header">
+                <span class="oss-name">eq2word</span>
+                <div class="oss-right">
+                  <span class="star-badge" data-repo-stars="eq2word" aria-label="GitHub stars">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+                    <span class="star-count">1</span>
+                  </span>
+                  <svg class="arrow-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="oss-desc">
+                Converts paper equations from screenshots, garbled PDF text, or specific equation numbers into native editable
+                Microsoft Word OMML formulas (Times New Roman, 12pt) with one-click setup.
+              </p>
+              <div class="oss-foot">
+                <span class="lang-dot">Python</span>
+                <span class="tag">Word OMML</span>
+                <span class="tag">MathML</span>
+              </div>
+            </a>
+
+            <a class="oss-card" href="https://github.com/Xinhui-Luo/tab2word" target="_blank" rel="noopener noreferrer">
+              <div class="oss-header">
+                <span class="oss-name">tab2word</span>
+                <div class="oss-right">
+                  <svg class="arrow-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="oss-desc">
+                Zero-dependency academic three-line table converter turning screenshots, LaTeX <code>booktabs</code>, Markdown,
+                and CSV/TSV into native Word/WPS <code>.docx</code> tables with best-value highlighting.
+              </p>
+              <div class="oss-foot">
+                <span class="lang-dot">Python</span>
+                <span class="tag">Three-Line Tables</span>
+                <span class="tag">Zero-Deps</span>
+              </div>
+            </a>
+
+            <a class="oss-card" href="https://github.com/Xinhui-Luo/cite-guard" target="_blank" rel="noopener noreferrer">
+              <div class="oss-header">
+                <span class="oss-name">cite-guard</span>
+                <div class="oss-right">
+                  <svg class="arrow-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="oss-desc">
+                Anti-hallucination citation verifier against Crossref, OpenAlex, and arXiv with metadata enrichment,
+                GB/T 7714 &amp; IEEE/AIAA formatting, and direct Word <code>.docx</code> export.
+              </p>
+              <div class="oss-foot">
+                <span class="lang-dot">Python</span>
+                <span class="tag">Citation Audit</span>
+                <span class="tag">GB/T 7714</span>
+              </div>
+            </a>
+
+            <a class="oss-card" href="https://github.com/Xinhui-Luo/journal-presets" target="_blank" rel="noopener noreferrer">
+              <div class="oss-header">
+                <span class="oss-name">journal-presets</span>
+                <div class="oss-right">
+                  <svg class="arrow-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="oss-desc">
+                Machine-readable formatting specification library &amp; submission pitfall reference covering 27 Control, Robotics,
+                and Aerospace journals and theses—the shared base of the suite.
+              </p>
+              <div class="oss-foot">
+                <span class="lang-dot">Python</span>
+                <span class="tag">27 Venues</span>
+                <span class="tag">JSON Schema</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="activities">
-      <h2 id="activities">Leadership &amp; Activities</h2>
-      <ul class="details">
-        <li>Deputy Director of Public Relations, HKUST Graduate Students and Alumni Association (2025–2026)</li>
-        <li>Director of the Media Department, University Network Culture Studio, HFUT (2022–2024)</li>
-        <li>Team Leader, China Manned Space Technology Social Practice Research Project (2022)</li>
-      </ul>
+    <!-- 04 — Education -->
+    <section class="section" id="education" aria-labelledby="heading-education">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">04 / EDUCATION</span>
+          <h2 id="heading-education">Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <div class="timeline-row">
+              <span class="timeline-school">Hefei University of Technology</span>
+              <span class="meta-date"><time datetime="2026">2026</time> – Present</span>
+            </div>
+            <p class="timeline-degree">Doctoral Studies in Electronic Information</p>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-row">
+              <span class="timeline-school">The Hong Kong University of Science and Technology</span>
+              <span class="meta-date"><time datetime="2025">2025</time> – <time datetime="2026">2026</time></span>
+            </div>
+            <p class="timeline-degree">MSc in Aeronautical Engineering</p>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-row">
+              <span class="timeline-school">Hefei University of Technology</span>
+              <span class="meta-date"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></span>
+            </div>
+            <p class="timeline-degree">BEng in Robotics Engineering</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section aria-labelledby="skills">
-      <h2 id="skills">Skills &amp; Interests</h2>
-      <ul class="details">
-        <li>Python, C/C++, MATLAB/Simulink, and PyTorch</li>
-        <li>FPV drone racing, photography, and AI-assisted coding</li>
-      </ul>
+    <!-- 05 — Selected Honors & Awards -->
+    <section class="section" id="honors" aria-labelledby="heading-honors">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">05 / HONORS</span>
+          <h2 id="heading-honors">Selected Honors &amp; Awards</h2>
+        </div>
+
+        <ul class="index-list">
+          <li class="index-row">
+            <span class="index-year"><time datetime="2024">2024</time></span>
+            <div>
+              <span class="award-tier">Provincial Silver</span>
+              <span class="index-title">China International College Students' Innovation Competition</span>
+              <span class="index-sub">Innovation Track</span>
+            </div>
+          </li>
+
+          <li class="index-row">
+            <span class="index-year"><time datetime="2024">2024</time></span>
+            <div>
+              <span class="award-tier">Provincial Bronze</span>
+              <span class="index-title">China International College Students' Innovation Competition</span>
+              <span class="index-sub">Entrepreneurship Track</span>
+            </div>
+          </li>
+
+          <li class="index-row">
+            <span class="index-year"><time datetime="2023">2023</time></span>
+            <div>
+              <span class="award-tier">Provincial First Prize</span>
+              <span class="index-title">National Excellent Social Practice Project</span>
+              <span class="index-sub">Anhui Province</span>
+            </div>
+          </li>
+
+          <li class="index-row">
+            <span class="index-year"><time datetime="2022">2022</time></span>
+            <div>
+              <span class="award-tier">Provincial First Prize</span>
+              <span class="index-title">Anhui Challenge Cup for Extracurricular Academic Science and Technology Works</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 — Leadership & Activities -->
+    <section class="section" id="leadership" aria-labelledby="heading-leadership">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">06 / SERVICE</span>
+          <h2 id="heading-leadership">Leadership &amp; Activities</h2>
+        </div>
+
+        <ul class="index-list">
+          <li class="index-row">
+            <span class="index-year">2025 – 2026</span>
+            <div>
+              <span class="index-title">Deputy Director of Public Relations</span>
+              <span class="index-sub">HKUST Graduate Students and Alumni Association</span>
+            </div>
+          </li>
+
+          <li class="index-row">
+            <span class="index-year">2022 – 2024</span>
+            <div>
+              <span class="index-title">Director of the Media Department</span>
+              <span class="index-sub">University Network Culture Studio, Hefei University of Technology</span>
+            </div>
+          </li>
+
+          <li class="index-row">
+            <span class="index-year">2022</span>
+            <div>
+              <span class="index-title">Team Leader</span>
+              <span class="index-sub">China Manned Space Technology Social Practice Research Project</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07 — Skills & Interests -->
+    <section class="section" id="skills" aria-labelledby="heading-skills">
+      <div class="container section-grid">
+        <div class="section-rail">
+          <span class="section-index">07 / PROFILE</span>
+          <h2 id="heading-skills">Skills &amp; Interests</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Technical Stack</h3>
+            <ul class="chip-list">
+              <li class="chip chip--mono">Python</li>
+              <li class="chip chip--mono">C / C++</li>
+              <li class="chip chip--mono">MATLAB / Simulink</li>
+              <li class="chip chip--mono">PyTorch</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Interests</h3>
+            <ul class="chip-list">
+              <li class="chip">FPV Drone Racing</li>
+              <li class="chip">Photography</li>
+              <li class="chip">AI-Assisted Coding</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-meta">© 2026 Xinhui Luo · Hefei University of Technology</span>
+      <div class="footer-links">
+        <a href="mailto:lxh6740@163.com">lxh6740@163.com</a>
+        <a href="https://github.com/Xinhui-Luo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. Copy Email Micro-Interaction
+         ----------------------------------------------------------------------- */
+      var copyBtn = document.getElementById('copy-email');
+      var feedback = document.getElementById('copy-feedback');
+      var feedbackTimer = null;
+
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            window.location.href = 'mailto:' + email;
+            return;
+          }
+          navigator.clipboard.writeText(email).then(function () {
+            feedback.classList.add('is-visible');
+            clearTimeout(feedbackTimer);
+            feedbackTimer = setTimeout(function () {
+              feedback.classList.remove('is-visible');
+            }, 1800);
+          }).catch(function () {
+            window.location.href = 'mailto:' + email;
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         2. 3D Dot-Matrix Earth & 3-Satellite Formation Orbit (HiDPI Canvas)
+         ----------------------------------------------------------------------- */
+      var canvas = document.getElementById('orbit-canvas');
+      var phaseReadout = document.getElementById('orbit-phase');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var W = 380, H = 300;
+        var CX = 190, CY = 152;
+        var R_EARTH = 82;
+        var R_ORBIT = 132;
+        var R_FORM = 22.5; // 3-satellite PCO formation radius
+
+        // Decode compact 144x72 Earth landmass bitmask
+        var MASK_W = 144, MASK_H = 72;
+        var MASK_B64 = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8AAAAAAAAAAAAAAAAAAACA//8BAAAAAAAAAAAAAAAAAADg//8AAAAAAAAOAAAAAAAAAAAA/v8AAAAAAP7/AQAAAAAAAAAA/P8AAAAA/v///wEAgP//AwMA+D8AgD/g//////8PgP///38A+AcA4P////////9/wP///x8A8AEA8P////////8/wP///wcGQAAA/P////////8fwIP//wd+AAAA+P////////8AgAD8/w//AADA8P////////8BAAD4/z//AQDw+P////////8AAADg////AwDA/v///////0AAAADA////AACA////////fwAAAADA//9/AADA////////fwAAAACA//8fAACA1///////PwMAAACA//8PAADwgf//////DwEAAACA//8HAADwAPj/////jAEAAAAA//8DAACAD+D/////TQAAAAAA/v8BAADgD8D/////AAAAAAAA/P8BAADw/8//////AQAAAAAA+I8AAAD4/9/v////AAAAAAAA+IEAAAD4/7+f////AAAAAAAA8AEAAAD8/79/+P9/AQAAAAAA4IEDAAD8/39/8OcPAAAAAAAAgB8AAAD8/38/4MMHAAAAAAAAABwAAAD+//8ewIEHAgAAAAAAADAAAAD+//8DwIAPAwAAAAAAAAAYAAD8//8PwAAHAwAAAAAAAID+AAD4//8PAAEBAgAAAAAAAAD/AQDw//8PAAABAAAAAAAAAAD/BwAA8P8HAEDgAAAAAAAAAAD/DwAA8P8DAIBwAAAAAAAAAAD/PwAA8P8BAABxAAAAAAAAAAD//wAA4P8AAAACwAEAAAAAAAD//wMA4P8AAAAEAAMAAAAAAAD//wMA4P8AAAAgAAQAAAAAAAD+/wEA4P8AAAAAAAAAAAAAAAD8/wEA4P8IAAAAeAEAAAAAAAD4/wAA4H8MAAAA/gMAAAAAAADw/wAA4H8EAAAA/wcAAAAAAADw/wAAwD8EAADA/w8AAAAAAADwfwAAwD8EAADg/w8AAAAAAADwHwAAwB8AAADg/x8AAAAAAADwDwAAwB8AAADg/x8AAAAAAAD4DwAAgA8AAADA/x8AAAAAAAD4BwAAgAAAAADA4Q8AAAAAAAD4AQAAAAAAAAAAgA9gAAAAAAB4AAAAAAAAAAAAAAAgAAAAAAB8AAAAAAAAAAAAAAQAAAAAAAA8AAAAAAAAAAAAAAAIAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+BwAAAAAAAAAAfgAAAAAAAPz/PwAAAPj//////w8A/38A/P///wHw//////////8D/////////+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////';
+        var maskRaw = atob(MASK_B64);
+        var maskBytes = new Uint8Array(maskRaw.length);
+        for (var b = 0; b < maskRaw.length; b++) maskBytes[b] = maskRaw.charCodeAt(b);
+
+        function isLand(latDeg, lonDeg) {
+          var normLon = ((lonDeg + 180) % 360 + 360) % 360;
+          var col = Math.floor(normLon / 360 * MASK_W);
+          var row = Math.floor((90 - latDeg) / 180 * MASK_H);
+          if (col < 0) col = 0; else if (col >= MASK_W) col = MASK_W - 1;
+          if (row < 0) row = 0; else if (row >= MASK_H) row = MASK_H - 1;
+          var idx = row * MASK_W + col;
+          return (maskBytes[idx >> 3] & (1 << (idx & 7))) !== 0;
+        }
+
+        // High-density fine Fibonacci-sphere dot lattice (zero polar pinching, true geographic orientation)
+        var NUM_DOTS = 3800;
+        var GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+        var globeDots = [];
+        for (var i = 0; i < NUM_DOTS; i++) {
+          var y = 1 - (i / (NUM_DOTS - 1)) * 2;
+          var rSlice = Math.sqrt(Math.max(0, 1 - y * y));
+          var phi = (GOLDEN_ANGLE * i) % (Math.PI * 2);
+          var x = Math.sin(phi) * rSlice;
+          var z = Math.cos(phi) * rSlice;
+          var latDeg = Math.asin(y) * 180 / Math.PI;
+          var lonDeg = Math.atan2(x, z) * 180 / Math.PI; // +x = East, +z = Prime Meridian facing viewer
+          globeDots.push({ x: x, y: y, z: z, land: isLand(latDeg, lonDeg) });
+        }
+
+        // Camera & Earth tilt transform helpers (x right, y up, z toward viewer)
+        var TILT_X = 18 * Math.PI / 180;   // gentle downward viewing elevation
+        var OBLIQ_Z = -12 * Math.PI / 180; // Earth axial tilt
+        var cosTX = Math.cos(TILT_X), sinTX = Math.sin(TILT_X);
+        var cosOZ = Math.cos(OBLIQ_Z), sinOZ = Math.sin(OBLIQ_Z);
+
+        function spinAndTiltEarth(p, spin) {
+          var cS = Math.cos(spin), sS = Math.sin(spin);
+          // Natural west-to-east Earth rotation around Y axis
+          var x1 = p.x * cS + p.z * sS;
+          var y1 = p.y;
+          var z1 = -p.x * sS + p.z * cS;
+          // Axial tilt around Z
+          var x2 = x1 * cosOZ - y1 * sinOZ;
+          var y2 = x1 * sinOZ + y1 * cosOZ;
+          var z2 = z1;
+          // Camera pitch around X
+          var y3 = y2 * cosTX - z2 * sinTX;
+          var z3 = y2 * sinTX + z2 * cosTX;
+          return { x: x2, y: y3, z: z3 };
+        }
+
+        // Inclined 3D orbital plane basis vectors
+        var ORB_INCL = 28 * Math.PI / 180;  // screen roll
+        var ORB_PITCH = 62 * Math.PI / 180; // depth inclination
+        var cosI = Math.cos(ORB_INCL), sinI = Math.sin(ORB_INCL);
+        var cosP = Math.cos(ORB_PITCH), sinP = Math.sin(ORB_PITCH);
+
+        function orbitPoint3D(u, radius) {
+          var lx = Math.cos(u) * radius;
+          var ly = Math.sin(u) * radius;
+          var x1 = lx;
+          var y1 = ly * cosP;
+          var z1 = ly * sinP;
+          var x2 = x1 * cosI - y1 * sinI;
+          var y2 = x1 * sinI + y1 * cosI;
+          return { x: x2, y: y2, z: z1 };
+        }
+
+        // Precompute orbit normal vector N_orb = U x V (unit)
+        var u0 = orbitPoint3D(0, 1);
+        var v0 = orbitPoint3D(Math.PI / 2, 1);
+        var nOrb = {
+          x: u0.y * v0.z - u0.z * v0.y,
+          y: u0.z * v0.x - u0.x * v0.z,
+          z: u0.x * v0.y - u0.y * v0.x
+        };
+
+        function project(pt) {
+          var fov = 620;
+          var scale = fov / (fov - pt.z);
+          return {
+            sx: CX + pt.x * scale,
+            sy: CY - pt.y * scale,
+            z: pt.z,
+            scale: scale
+          };
+        }
+
+        function resizeCanvas() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+
+        function drawCornerTicks() {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(20, 75, 122, 0.22)';
+          ctx.lineWidth = 1;
+          var pts = [[16, 16], [W - 16, 16], [16, H - 16], [W - 16, H - 16]];
+          for (var i = 0; i < pts.length; i++) {
+            var px = pts[i][0], py = pts[i][1];
+            ctx.beginPath();
+            ctx.moveTo(px - 4.5, py); ctx.lineTo(px + 4.5, py);
+            ctx.moveTo(px, py - 4.5); ctx.lineTo(px, py + 4.5);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function drawOrbitArc(frontHalf, chiefU) {
+          var steps = 128;
+          ctx.save();
+          ctx.lineWidth = frontHalf ? 1.15 : 0.95;
+          ctx.strokeStyle = frontHalf ? 'rgba(20, 75, 122, 0.28)' : 'rgba(20, 75, 122, 0.13)';
+          if (!frontHalf) ctx.setLineDash([3, 4]);
+
+          ctx.beginPath();
+          var drawing = false;
+          for (var s = 0; s <= steps; s++) {
+            var a = (s / steps) * Math.PI * 2;
+            var pt = orbitPoint3D(a, R_ORBIT);
+            var isFront = pt.z >= 0;
+            if (isFront === frontHalf) {
+              var pr = project(pt);
+              if (!drawing) { ctx.moveTo(pr.sx, pr.sy); drawing = true; }
+              else ctx.lineTo(pr.sx, pr.sy);
+            } else {
+              drawing = false;
+            }
+          }
+          ctx.stroke();
+
+          // Smooth tapering orbital trail behind the 3-sat formation
+          ctx.setLineDash([]);
+          var trailSteps = 34;
+          var trailSpan = 0.88;
+          for (var t = 0; t < trailSteps; t++) {
+            var frac0 = t / trailSteps;
+            var frac1 = (t + 1) / trailSteps;
+            var a0 = chiefU - frac0 * trailSpan;
+            var a1 = chiefU - frac1 * trailSpan;
+            var p0 = orbitPoint3D(a0, R_ORBIT);
+            var p1 = orbitPoint3D(a1, R_ORBIT);
+            if ((p0.z >= 0) !== frontHalf) continue;
+            var pr0 = project(p0), pr1 = project(p1);
+            var alpha = Math.pow(1 - frac0, 1.8) * (frontHalf ? 0.52 : 0.15);
+            ctx.strokeStyle = 'rgba(20, 75, 122, ' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = frontHalf ? (1.75 * (1 - frac0 * 0.65)) : 1.0;
+            ctx.beginPath();
+            ctx.moveTo(pr0.sx, pr0.sy);
+            ctx.lineTo(pr1.sx, pr1.sy);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function drawDottedEarth(earthSpin, chief3D) {
+          // 1. Subtle polar spin axis ticks peeking outside the tilted globe
+          var northP = spinAndTiltEarth({ x: 0, y: 1, z: 0 }, 0);
+          var southP = spinAndTiltEarth({ x: 0, y: -1, z: 0 }, 0);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(20, 75, 122, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(CX + northP.x * (R_EARTH + 3), CY - northP.y * (R_EARTH + 3));
+          ctx.lineTo(CX + northP.x * (R_EARTH + 10), CY - northP.y * (R_EARTH + 10));
+          ctx.moveTo(CX + southP.x * (R_EARTH + 3), CY - southP.y * (R_EARTH + 3));
+          ctx.lineTo(CX + southP.x * (R_EARTH + 10), CY - southP.y * (R_EARTH + 10));
+          ctx.stroke();
+
+          // 2. Soft archival-paper globe sphere body (occludes back orbit cleanly)
+          var grad = ctx.createRadialGradient(
+            CX - R_EARTH * 0.34, CY - R_EARTH * 0.34, R_EARTH * 0.08,
+            CX, CY, R_EARTH * 1.04
+          );
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+          grad.addColorStop(0.68, 'rgba(244, 247, 251, 0.95)');
+          grad.addColorStop(1, 'rgba(222, 232, 243, 0.89)');
+
+          ctx.beginPath();
+          ctx.arc(CX, CY, R_EARTH, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Subtle atmospheric outer halo
+          ctx.beginPath();
+          ctx.arc(CX, CY, R_EARTH + 3.5, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(20, 75, 122, 0.075)';
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          // Crisp limb hairline
+          ctx.beginPath();
+          ctx.arc(CX, CY, R_EARTH, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(20, 75, 122, 0.20)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // 3. Back-hemisphere faint ghost land dots (delicate translucent 3D depth)
+          for (var i = 0; i < globeDots.length; i++) {
+            var d = globeDots[i];
+            if (!d.land) continue;
+            var rp = spinAndTiltEarth(d, earthSpin);
+            if (rp.z >= 0) continue;
+            var sx = CX + rp.x * R_EARTH;
+            var sy = CY - rp.y * R_EARTH;
+            ctx.fillStyle = 'rgba(20, 75, 122, 0.05)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 4. Front-hemisphere fine micro-dot matrix (ocean stipple + crisp continents)
+          var lx = -0.45, ly = 0.45, lz = 0.77;
+          for (var j = 0; j < globeDots.length; j++) {
+            var gd = globeDots[j];
+            var p = spinAndTiltEarth(gd, earthSpin);
+            if (p.z < -0.02) continue;
+            var px = CX + p.x * R_EARTH;
+            var py = CY - p.y * R_EARTH;
+            var depth = Math.max(0, p.z);
+            var lit = Math.max(0, p.x * lx + p.y * ly + p.z * lz);
+
+            if (gd.land) {
+              var alpha = 0.28 + depth * 0.52 + lit * 0.14;
+              var rad = 0.44 + depth * 0.42;
+              ctx.fillStyle = 'rgba(20, 75, 122, ' + Math.min(0.92, alpha).toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(px, py, rad, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              var oAlpha = 0.04 + depth * 0.085;
+              ctx.fillStyle = 'rgba(20, 75, 122, ' + oAlpha.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(px, py, 0.34, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 5. Subtle nadir ground-footprint when formation flies across front of Earth
+          if (chief3D.z > 12) {
+            var cLen = Math.hypot(chief3D.x, chief3D.y, chief3D.z) || 1;
+            var sub3D = {
+              x: (chief3D.x / cLen) * R_EARTH,
+              y: (chief3D.y / cLen) * R_EARTH,
+              z: (chief3D.z / cLen) * R_EARTH
+            };
+            var subVis = Math.min(1, (chief3D.z - 12) / 52);
+            var subX = CX + sub3D.x;
+            var subY = CY - sub3D.y;
+            var chiefPr = project(chief3D);
+
+            ctx.save();
+            ctx.setLineDash([2.5, 3.5]);
+            ctx.strokeStyle = 'rgba(148, 99, 38, ' + (0.42 * subVis).toFixed(3) + ')';
+            ctx.lineWidth = 0.95;
+            ctx.beginPath();
+            ctx.moveTo(chiefPr.sx, chiefPr.sy);
+            ctx.lineTo(subX, subY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.strokeStyle = 'rgba(148, 99, 38, ' + (0.65 * subVis).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(subX, subY, 4.5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(148, 99, 38, ' + (0.85 * subVis).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(subX, subY, 1.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        function computeFormation(chiefU) {
+          var chief = orbitPoint3D(chiefU, R_ORBIT);
+          var cLen = Math.hypot(chief.x, chief.y, chief.z) || 1;
+          // LVLH orthonormal frame at Chief
+          var rHat = { x: chief.x / cLen, y: chief.y / cLen, z: chief.z / cLen };
+          var nextC = orbitPoint3D(chiefU + 0.01, R_ORBIT);
+          var tx = nextC.x - chief.x, ty = nextC.y - chief.y, tz = nextC.z - chief.z;
+          var tLen = Math.hypot(tx, ty, tz) || 1;
+          var tHat = { x: tx / tLen, y: ty / tLen, z: tz / tLen };
+
+          var sats = [];
+          for (var k = 0; k < 3; k++) {
+            // Projected Circular Orbit (PCO) formation in LVLH frame
+            var psi = chiefU * 1.0 + k * (Math.PI * 2 / 3) + 0.55;
+            var dr = 0.55 * R_FORM * Math.cos(psi);
+            var dt = 1.0 * R_FORM * Math.sin(psi);
+            var dn = -0.95 * R_FORM * Math.cos(psi);
+            var p3 = {
+              x: chief.x + rHat.x * dr + tHat.x * dt + nOrb.x * dn,
+              y: chief.y + rHat.y * dr + tHat.y * dt + nOrb.y * dn,
+              z: chief.z + rHat.z * dr + tHat.z * dt + nOrb.z * dn
+            };
+            var pr = project(p3);
+            sats.push({ id: 'S' + (k + 1), p3: p3, sx: pr.sx, sy: pr.sy, z: pr.z, scale: pr.scale });
+          }
+          return { chief: chief, chiefPr: project(chief), sats: sats };
+        }
+
+        function drawFormation(form, isFrontPass, pulseT) {
+          var sats = form.sats;
+          var avgZ = (sats[0].z + sats[1].z + sats[2].z) / 3;
+          if ((avgZ >= 0) !== isFrontPass) return;
+
+          // Smooth depth attenuation across the limb (zero sudden opacity jump)
+          var alphaScale = Math.max(0.42, Math.min(1.0, 0.72 + avgZ / (R_ORBIT * 2.2)));
+          var cPr = form.chiefPr;
+
+          ctx.save();
+          // 1. Subtle ISL formation triangle fill + optical laser links
+          ctx.beginPath();
+          ctx.moveTo(sats[0].sx, sats[0].sy);
+          ctx.lineTo(sats[1].sx, sats[1].sy);
+          ctx.lineTo(sats[2].sx, sats[2].sy);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(20, 75, 122, ' + (0.085 * alphaScale).toFixed(3) + ')';
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(20, 75, 122, ' + (0.70 * alphaScale).toFixed(3) + ')';
+          ctx.lineWidth = isFrontPass ? 1.15 : 0.9;
+          ctx.setLineDash([3.5, 2.5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Subtle optical data pulses along ISL links on front pass
+          if (isFrontPass) {
+            for (var e = 0; e < 3; e++) {
+              var a = sats[e], b = sats[(e + 1) % 3];
+              var f = (pulseT + e * 0.33) % 1;
+              var px = a.sx + (b.sx - a.sx) * f;
+              var py = a.sy + (b.sy - a.sy) * f;
+              ctx.fillStyle = 'rgba(148, 99, 38, 0.90)';
+              ctx.beginPath();
+              ctx.arc(px, py, 1.25, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 2. Micro-spacecraft glyphs (twin flat solar panels + central compute bus)
+          var ordered = sats.slice().sort(function (a, b) { return a.z - b.z; });
+          for (var i = 0; i < ordered.length; i++) {
+            var s = ordered[i];
+            var sc = s.scale;
+            var angle = Math.atan2(CY - s.sy, CX - s.sx) + Math.PI / 2; // wings roughly tangent to Earth
+
+            // Soft outer beacon halo
+            ctx.fillStyle = 'rgba(20, 75, 122, ' + (0.12 * alphaScale).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(s.sx, s.sy, 7.6 * sc, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.save();
+            ctx.translate(s.sx, s.sy);
+            ctx.rotate(angle);
+
+            // Twin solar wings
+            ctx.fillStyle = 'rgba(20, 75, 122, ' + (0.86 * alphaScale).toFixed(3) + ')';
+            var pw = 4.6 * sc, ph = 2.0 * sc, gap = 2.5 * sc;
+            ctx.fillRect(-gap - pw, -ph / 2, pw, ph);
+            ctx.fillRect(gap, -ph / 2, pw, ph);
+
+            // Central bus body
+            var bus = 2.5 * sc;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = 'rgba(20, 75, 122, ' + alphaScale.toFixed(3) + ')';
+            ctx.lineWidth = 1.45 * sc;
+            ctx.fillRect(-bus, -bus, bus * 2, bus * 2);
+            ctx.strokeRect(-bus, -bus, bus * 2, bus * 2);
+            ctx.restore();
+
+            // Crisp radial-outward mono label with paper halo on front pass
+            if (isFrontPass) {
+              var dx = s.sx - cPr.sx;
+              var dy = s.sy - cPr.sy;
+              var dLen = Math.hypot(dx, dy) || 1;
+              var lx = s.sx + (dx / dLen) * 15.5;
+              var ly = s.sy + (dy / dLen) * 14 + 3;
+              ctx.font = '500 8.8px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.textAlign = 'center';
+              ctx.lineWidth = 2.8;
+              ctx.strokeStyle = 'rgba(246, 248, 251, 0.90)';
+              ctx.strokeText(s.id, lx, ly);
+              ctx.fillStyle = '#111824';
+              ctx.fillText(s.id, lx, ly);
+            }
+          }
+          ctx.restore();
+        }
+
+        // Initial hero frame: China & East Asia centered front on dotted Earth, 3-sat cluster prominent on front-right
+        var START_ORBIT = 0.68;
+        var START_SPIN = -108 * Math.PI / 180;
+
+        function renderScene(elapsedMs) {
+          ctx.clearRect(0, 0, W, H);
+          drawCornerTicks();
+
+          var orbitU = START_ORBIT + (elapsedMs / 19000) * Math.PI * 2;
+          var earthSpin = START_SPIN + (elapsedMs / 48000) * Math.PI * 2;
+          var pulseT = (elapsedMs / 2400) % 1;
+
+          var form = computeFormation(orbitU);
+
+          // Strict 3D painter's order: Back Orbit -> Back Formation -> Dotted Earth -> Front Orbit -> Front Formation
+          drawOrbitArc(false, orbitU);
+          drawFormation(form, false, pulseT);
+          drawDottedEarth(earthSpin, form.chief);
+          drawOrbitArc(true, orbitU);
+          drawFormation(form, true, pulseT);
+
+          if (phaseReadout) {
+            var deg = ((orbitU * 180 / Math.PI) % 360 + 360) % 360;
+            phaseReadout.textContent = 'ν = ' + deg.toFixed(1).padStart(5, '0') + '°';
+          }
+        }
+
+        renderScene(0);
+
+        if (!reducedMotion) {
+          var startTs = null;
+          function tick(ts) {
+            if (startTs === null) startTs = ts;
+            renderScene(ts - startTs);
+            window.requestAnimationFrame(tick);
+          }
+          window.requestAnimationFrame(tick);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. Active Section Highlight
+         ----------------------------------------------------------------------- */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      var trackedSections = navLinks
+        .map(function (link) {
+          var id = link.getAttribute('href').slice(1);
+          return { link: link, el: document.getElementById(id) };
+        })
+        .filter(function (item) { return Boolean(item.el); });
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              trackedSections.forEach(function (item) {
+                item.link.classList.toggle('is-active', item.el === entry.target);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+        trackedSections.forEach(function (item) { navObserver.observe(item.el); });
+      }
+
+      /* -----------------------------------------------------------------------
+         4. Optional Live GitHub Star Count Refresh (graceful static fallback)
+         ----------------------------------------------------------------------- */
+      try {
+        var cacheKey = 'gh_stars_xinhui_luo_v1';
+        var cached = sessionStorage.getItem(cacheKey);
+        var applyStars = function (map) {
+          document.querySelectorAll('[data-repo-stars]').forEach(function (badge) {
+            var name = badge.getAttribute('data-repo-stars');
+            if (map && typeof map[name] === 'number' && map[name] > 0) {
+              var el = badge.querySelector('.star-count');
+              if (el) el.textContent = String(map[name]);
+            }
+          });
+        };
+
+        if (cached) {
+          applyStars(JSON.parse(cached));
+        } else if (window.fetch) {
+          fetch('https://api.github.com/users/Xinhui-Luo/repos?per_page=30', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          }).then(function (r) {
+            return r.ok ? r.json() : null;
+          }).then(function (repos) {
+            if (!Array.isArray(repos)) return;
+            var map = {};
+            repos.forEach(function (repo) {
+              if (repo && repo.name) map[repo.name] = repo.stargazers_count;
+            });
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(map)); } catch (e) {}
+            applyStars(map);
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
